@@ -27,7 +27,10 @@ export async function POST(req: Request) {
 
   const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
   const { error } = await supabase.from("enquiries").insert(row);
-  if (error) return NextResponse.json({ error: "Could not save your enquiry. Please try again." }, { status: 500 });
+  if (error) {
+    console.error("Supabase insert failed:", error.message, error.code);
+    return NextResponse.json({ error: "Could not save your enquiry. Please try again." }, { status: 500 });
+  }
 
   return NextResponse.json({ ok: true });
 }
