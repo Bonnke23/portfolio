@@ -5,12 +5,12 @@ export default function EnquiryForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
     const form = e.currentTarget;
     const data: Record<string, FormDataEntryValue> = {};
-new FormData(form).forEach((v, k) => { data[k] = v; });
+    new FormData(form).forEach((v, k) => { data[k] = v; });
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
