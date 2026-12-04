@@ -9,7 +9,8 @@ export default function EnquiryForm() {
     e.preventDefault();
     setState("sending");
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const data: Record<string, FormDataEntryValue> = {};
+new FormData(form).forEach((v, k) => { data[k] = v; });
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
